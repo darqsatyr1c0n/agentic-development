@@ -4,6 +4,6 @@ Global routing index for epics. Keep this file short.
 
 ## Epics
 
-| ID | Epic | Status | Summary | Tags | Updated |
-| --- | --- | --- | --- | --- | --- |
-| _None yet_ | | | | | |
+| ID | Epic | Summary | Tags | Updated |
+| --- | --- | --- | --- | --- |
+| _None yet_ | | | | |
