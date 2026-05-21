@@ -2,9 +2,11 @@
 
 All repository documentation and agent-authored instructions must be written in English.
 
+This file is the portable governance source of truth. Do not require separate template files in the repository. When a project needs requirements, architecture, or interface governance documents, create or update the target files from the templates in this file.
+
 ## Requirements
 
-Treat user ideas as product input before implementation. Requirements live under `docs/` as a shallow tree optimized for selective reading. If the structure is missing, create it from these rules.
+Treat user ideas as product input before implementation. When requirements are needed, create or update `docs/` as a shallow tree optimized for selective reading.
 
 ```text
 docs/
@@ -164,9 +166,9 @@ Link stories to implementation tasks, PRs, commits, or design notes when they ex
 
 ## Architecture
 
-Architecture governance is mandatory. The agent must keep the project architecture stable, explicit, and aligned with requirements.
+Architecture governance is mandatory when the project has architecture decisions or an idea affects structure, dependencies, data flow, persistence, integrations, deployment, security, or technology choices. The agent must keep the project architecture stable, explicit, and aligned with requirements.
 
-Use these files:
+When architecture governance is needed, create or update these files:
 
 ```text
 ARCHITECTURE.md
@@ -349,4 +351,249 @@ Why this option is recommended and approved.
 
 - Requirements:
 - Diagrams:
+````
+
+## Interface Design
+
+Interface governance is mandatory when the project has any user-facing UI. The agent must keep UI behavior, layout, interaction patterns, and feedback consistent across features.
+
+When interface governance is needed, create or update these files:
+
+```text
+DESIGN.md
+docs/
+  design/
+    INDEX.md
+    interface-map.md
+    navigation.mmd
+    decisions/
+      DDR-###-<decision-slug>.md
+```
+
+### Design Reading Order
+
+Before creating or changing UI, read only what is needed:
+
+1. `DESIGN.md`
+2. `docs/design/INDEX.md`
+3. `docs/design/interface-map.md`
+4. Relevant design decisions, diagrams, requirements, and architecture notes
+
+### Design Flow
+
+For each idea with UI impact:
+
+1. Summarize the interface concern briefly.
+2. Check `DESIGN.md` for existing principles, controls, navigation, feedback, and accessibility rules.
+3. Check `docs/design/interface-map.md` for affected pages, layout regions, navbars, sidebars, modals, and flows.
+4. Propose compatible UI options before changing established patterns.
+5. Recommend one option and explain why it best preserves consistency, usability, and requirements fit.
+6. Ask for explicit user approval before changing navigation structure, core layouts, design system rules, destructive action behavior, or major interaction patterns.
+7. After approval, update `DESIGN.md`, `docs/design/interface-map.md`, relevant Mermaid diagrams, and any design decisions.
+8. Link affected stories to design decisions when useful.
+
+### Design Validation
+
+Use the same single-question validation style as requirements when UI direction is unclear:
+
+- Ask one design question at a time.
+- Each question must offer exactly four options labeled `A`, `B`, `C`, and `D`.
+- Mark one option as `Recommended` and explain briefly why.
+- Ask no more than 10 design questions for one idea in the first round.
+- After each answer, update the relevant requirements or design documents.
+- If 10 questions are not enough, ask whether the user wants another validation round of up to 10 questions.
+
+### Design Rules
+
+- Do not change agreed UI patterns without user approval.
+- Prefer existing components, layout regions, and interaction patterns before creating new ones.
+- Keep the UI consistent across pages and workflows.
+- Use predictable controls: buttons for commands, links for navigation, inputs for typed data, checkboxes/toggles for binary choices, selects/radio groups for constrained choices, and menus for secondary actions.
+- Destructive actions must require explicit user confirmation and must clearly name the object or consequence.
+- User actions must provide feedback through inline state, toast, notification, or visible result.
+- Long-running actions must show loading, progress, disabled states, or optimistic state with recovery.
+- Errors must be actionable and placed near the affected UI when possible.
+- Empty, loading, error, success, disabled, and permission-denied states must be designed for user-facing screens.
+- Accessibility rules must be explicit: keyboard access, focus states, semantic labels, contrast, and reduced-motion considerations.
+- Use Mermaid for interface maps and flows when a diagram is useful; store source diagrams as `.mmd` files under `docs/design/`.
+- Create a design decision record only for choices that affect reusable UI patterns, navigation, layout, feedback, accessibility, or design system behavior.
+
+### Design Templates
+
+Create `DESIGN.md` with:
+
+````md
+# Design
+
+Stable interface contract. Do not change agreed UI patterns without user approval.
+
+## Product Interface
+
+- UI type:
+- Primary users:
+- Primary workflows:
+- Supported platforms/viewports:
+
+## Principles
+
+- Consistency:
+- Clarity:
+- Efficiency:
+- Accessibility:
+
+## Layout System
+
+- App shell:
+- Navbar:
+- Sidebar:
+- Content regions:
+- Modals/drawers:
+- Responsive behavior:
+
+## Controls
+
+- Primary actions:
+- Secondary actions:
+- Destructive actions:
+- Forms:
+- Tables/lists:
+- Filters/search:
+- Navigation:
+
+## Feedback
+
+- Success:
+- Error:
+- Warning:
+- Loading/progress:
+- Empty states:
+- Notifications/toasts:
+
+## Accessibility
+
+- Keyboard:
+- Focus:
+- Labels:
+- Contrast:
+- Motion:
+
+## Interface Map
+
+- [Interface Map](docs/design/interface-map.md)
+- [Navigation Flow](docs/design/navigation.mmd)
+
+## Decisions
+
+| ID | Decision | Summary | Links | Updated |
+| --- | --- | --- | --- | --- |
+| _None yet_ | | | | |
+
+## Open Questions
+
+- None yet.
+````
+
+Create `docs/design/INDEX.md` with:
+
+````md
+# Design Index
+
+Routing index for interface documentation, diagrams, and decisions.
+
+## Documents
+
+| Document | Purpose | File | Updated |
+| --- | --- | --- | --- |
+| Interface Map | Pages, layout regions, navigation, and core UI behavior. | [interface-map.md](interface-map.md) | YYYY-MM-DD |
+| Navigation Flow | High-level UI navigation flow. | [navigation.mmd](navigation.mmd) | YYYY-MM-DD |
+
+## Decisions
+
+| ID | Decision | Summary | File | Updated |
+| --- | --- | --- | --- | --- |
+| _None yet_ | | | | |
+````
+
+Create `docs/design/interface-map.md` with:
+
+````md
+# Interface Map
+
+## App Shell
+
+- Navbar:
+- Sidebar:
+- Main content:
+- Global actions:
+- Global feedback:
+
+## Pages
+
+| Page | Route | Purpose | Main Regions | Key Actions |
+| --- | --- | --- | --- | --- |
+| Home | `/` | Primary entry point. | Main content |  |
+
+## Shared UI Patterns
+
+- Destructive confirmation:
+- Toasts/notifications:
+- Forms:
+- Tables/lists:
+- Modals/drawers:
+- Empty states:
+
+## Open Questions
+
+- None yet.
+````
+
+Create `docs/design/navigation.mmd` with:
+
+````mmd
+flowchart LR
+  home[Home]
+  page[Feature Page]
+  dialog[Modal or Drawer]
+  toast[Toast or Notification]
+
+  home --> page
+  page --> dialog
+  page --> toast
+````
+
+Create design decisions as `docs/design/decisions/DDR-###-<decision-slug>.md`:
+
+````md
+# DDR-###: Decision Title
+
+## Context
+
+What UI consistency, usability, workflow, or accessibility pressure forced this decision?
+
+## Options
+
+- A:
+- B:
+- C:
+- D:
+
+## Decision
+
+Chosen option:
+
+## Rationale
+
+Why this option is recommended and approved.
+
+## Consequences
+
+- Positive:
+- Negative:
+- Follow-up:
+
+## Links
+
+- Requirements:
+- Architecture:
+- Interface map:
 ````
